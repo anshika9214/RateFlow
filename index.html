@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RateFlow — Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+            <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">RateFlow</span>
+          <span class="brand-sub">Currency Converter</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="statusPill" class="status-pill" type="button" title="Click to refresh exchange rates">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">Loading rates…</span>
+          <svg class="refresh-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
+        </button>
+
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Primary Converter Card -->
+      <section class="card converter-card" aria-label="Currency converter">
+        <div class="converter-grid">
+          <!-- FROM panel -->
+          <div class="money-panel" id="fromPanel">
+            <div class="panel-header">
+              <label for="fromAmount" class="panel-label">Amount</label>
+              <span class="panel-currency-name" id="fromCurrencyName">US Dollar</span>
+            </div>
+            <div class="panel-body">
+              <div class="currency-picker" id="fromPicker" data-side="from">
+                <button type="button" class="picker-trigger" id="fromTrigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="flag-badge" id="fromFlag"></span>
+                  <span class="picker-code" id="fromCode">USD</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="amount-wrap">
+                <span class="currency-symbol" id="fromSymbol">$</span>
+                <input
+                  id="fromAmount"
+                  class="amount-input"
+                  type="text"
+                  inputmode="decimal"
+                  value="1000"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Amount to convert"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Swap Button -->
+          <div class="swap-cell">
+            <button id="swapBtn" class="swap-btn" type="button" aria-label="Swap currencies" title="Swap currencies (Alt+S)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- TO panel -->
+          <div class="money-panel money-panel--result" id="toPanel">
+            <div class="panel-header">
+              <label for="toAmount" class="panel-label">Converted to</label>
+              <span class="panel-currency-name" id="toCurrencyName">Indian Rupee</span>
+            </div>
+            <div class="panel-body">
+              <div class="currency-picker" id="toPicker" data-side="to">
+                <button type="button" class="picker-trigger" id="toTrigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="flag-badge" id="toFlag"></span>
+                  <span class="picker-code" id="toCode">INR</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="amount-wrap">
+                <span class="currency-symbol" id="toSymbol">₹</span>
+                <input
+                  id="toAmount"
+                  class="amount-input"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Converted amount"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="converter-footer">
+          <div class="rate-summary">
+            <div class="rate-primary" id="unitRateForward">1 USD = — INR</div>
+            <div class="rate-secondary" id="unitRateReverse">1 INR = — USD</div>
+          </div>
+
+          <div class="quick-actions">
+            <div class="preset-chips" role="group" aria-label="Quick amounts">
+              <button type="button" class="chip" data-amount="100">100</button>
+              <button type="button" class="chip" data-amount="500">500</button>
+              <button type="button" class="chip is-active" data-amount="1000">1,000</button>
+              <button type="button" class="chip" data-amount="5000">5,000</button>
+              <button type="button" class="chip" data-amount="10000">10,000</button>
+            </div>
+            <div class="action-buttons">
+              <button type="button" id="copyBtn" class="btn btn-secondary" title="Copy converted result">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy</span>
+              </button>
+              <button type="button" id="saveHistoryBtn" class="btn btn-primary" title="Save calculation to history">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>Save</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-Currency Comparison Card -->
+      <section class="card watchlist-card" aria-label="Multi-currency comparison">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Compare Currencies</h2>
+            <p class="card-subtitle" id="watchlistSubtitle">1,000 USD converted live</p>
+          </div>
+          <div class="add-currency-wrap">
+            <button type="button" id="addWatchBtn" class="btn btn-secondary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>Add</span>
+            </button>
+          </div>
+        </div>
+
+        <ul id="watchlist" class="watchlist"></ul>
+      </section>
+
+      <!-- Saved Calculations History -->
+      <section class="card history-card" aria-label="Saved calculation history">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Saved History</h2>
+            <p class="card-subtitle">Click any saved calculation to restore it</p>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="btn-link">Clear all</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Rates provided by <a href="https://frankfurter.dev" target="_blank" rel="noopener noreferrer">Frankfurter API</a> (European Central Bank reference rates). For informational use.</span>
+    </footer>
+  </div>
+
+  <!-- Shared Searchable Currency Dropdown Portal -->
+  <div id="currencyDropdown" class="currency-dropdown" role="dialog" aria-label="Select currency" hidden>
+    <div class="dropdown-search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.35-4.35" />
+      </svg>
+      <input
+        id="currencySearch"
+        class="dropdown-search"
+        type="text"
+        placeholder="Search code or currency…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+    <ul id="currencyOptions" class="dropdown-list" role="listbox"></ul>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
